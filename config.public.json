@@ -1,0 +1,21 @@
+{
+  "port": 7020,
+  "requireUserConfig": true,
+  "customPage": true,
+  "staticDir": "/static",
+  "manifestId": "com.dayonegear.easynews-torrentclaw-combo",
+  "name": "Easynews + TorrentClaw Combo",
+  "description": "Usenet, torrents and debrid in one ranked stream list — best links first. Combines Easynews with TorrentClaw (30+ sources + bring your own RealDebrid / AllDebrid / TorBox / Premiumize): merged, deduplicated and ranked by quality then size. Quality/size/language filters, strict title matching and release-matched subtitles built in. Your config lives in your install URL and is never stored.",
+  "contactEmail": "easynewstorrentclaw@gmail.com",
+  "stremioAddonsConfig": {
+    "issuer": "https://stremio-addons.net",
+    "signature": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..Mgo5VtQh-OZnCnzPJVJHng.tTrya9nk3H1mp0idwM69YJiCmOK1JvYx3FpeYen-A-lNhxWf0zjSMmbQSWbwXXIOdKeDEKMZ17T9GmnjfyFP6_g6iFQiA3pWh3zYrF5GN4XpyNYamsCFJrioQ9OLZErL.i4b11jxtl0kV71RDznNzfQ"
+  },
+  "logo": "https://combo.day-one-gear.com/static/logo.png",
+  "background": "https://combo.day-one-gear.com/static/background.png",
+  "sort": "quality_then_size",
+  "maxPerQuality": 0,
+  "preferOnDuplicate": "easynews",
+  "timeoutMs": 12000,
+  "cacheTtlMin": 30
+}

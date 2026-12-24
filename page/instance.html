@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Easynews + TorrentClaw Combo</title>
+<style>
+  body { margin:0; background:#0d1226; color:#e8ecf6; display:flex; justify-content:center; padding:60px 20px;
+         font:16px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:640px; width:100%; }
+  .card { background:#151c38; border:1px solid #2a3560; border-radius:16px; padding:28px 30px; }
+  h1 { margin:0 0 4px; font-size:23px; }
+  .ver { color:#9aa7c4; font-size:13px; margin-bottom:18px; }
+  p { color:#c6cee6; }
+  .kv { display:flex; gap:10px; padding:9px 0; border-top:1px solid #2a3560; font-size:14px; }
+  .kv b { width:170px; color:#9aa7c4; font-weight:600; }
+  .badge { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+           color:#0b1020; background:#6ee7d8; padding:3px 9px; border-radius:7px; margin-left:8px; }
+  footer { color:#66739a; font-size:12px; margin-top:18px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <h1>◈ Easynews + TorrentClaw Combo <span class="badge">private instance</span></h1>
+    <div class="ver" id="ver">v…</div>
+    <p>Combines Easynews (Usenet) and TorrentClaw (torrents) into one merged, quality-ranked stream
+       list with automatic subtitles. This instance is configured on the server — nothing to set up here.</p>
+    <div class="kv"><b>Streams</b><span>Easynews + TorrentClaw, merged, deduped and ranked</span></div>
+    <div class="kv"><b>Subtitles</b><span>Automatic, release-matched (SubDL)</span></div>
+    <div class="kv"><b>Configuration</b><span>Server-side (private instance)</span></div>
+    <div class="kv"><b>Manifest</b><span id="man">…</span></div>
+    <footer>OneGear · day-one-gear.com</footer>
+  </div>
+<script>
+  fetch('manifest.json').then(r => r.json()).then(m => {
+    document.getElementById('ver').textContent = 'v' + (m.version || '?') + ' · ' + m.name
+    document.getElementById('man').textContent = location.pathname.replace(/\/configure$/, '/') + 'manifest.json'
+  }).catch(() => {})
+</script>
+</main>
+</body>
+</html>

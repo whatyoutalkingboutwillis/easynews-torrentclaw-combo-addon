@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Easynews + TorrentClaw Combo — Stremio addon</title>
+<style>
+  :root {
+    --bg: #0d1226; --card: #151c38; --card2: #1b2447; --text: #e8ecf6;
+    --muted: #9aa7c4; --accent: #6ee7d8; --accent2: #7aa2ff; --danger: #ff8b8b;
+    --border: #2a3560;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex; justify-content: center; padding: 32px 16px 64px;
+  }
+  main { width: 100%; max-width: 760px; }
+  header { display: flex; gap: 18px; align-items: center; margin-bottom: 8px; }
+  header img { width: 84px; height: 84px; border-radius: 18px; }
+  h1 { font-size: 26px; margin: 0; line-height: 1.2; }
+  .ver { color: var(--muted); font-size: 13px; }
+  .tagline { color: var(--muted); margin: 14px 0 26px; }
+  h2 { font-size: 17px; margin: 30px 0 10px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin: 12px 0; }
+  label { display: block; font-weight: 600; margin: 14px 0 6px; font-size: 14px; }
+  label:first-child { margin-top: 0; }
+  input, select {
+    width: 100%; padding: 11px 12px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--card2); color: var(--text); font-size: 15px;
+  }
+  input:focus, select:focus { outline: 2px solid var(--accent2); border-color: transparent; }
+  .hint { color: var(--muted); font-size: 13px; margin: 5px 0 0; }
+  .hint a, .card a { color: var(--accent); }
+  .steps { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
+  .steps li { margin: 4px 0; }
+  .checks { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 4px; }
+  .chk { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; margin: 8px 0 0; }
+  .chk input { width: auto; }
+  .checks .chk { margin: 0; background: var(--card2); border: 1px solid var(--border); border-radius: 9px; padding: 9px 13px; }
+  .opt { color: var(--accent2); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; vertical-align: 2px; margin-left: 6px; }
+  details summary { cursor: pointer; color: var(--accent2); font-weight: 600; margin: 6px 0; }
+  .install { margin-top: 26px; text-align: center; }
+  button {
+    font-size: 17px; font-weight: 700; padding: 14px 34px; border-radius: 11px; border: 0;
+    background: linear-gradient(135deg, var(--accent2), var(--accent)); color: #0b1020; cursor: pointer;
+  }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .urlbox {
+    display: flex; gap: 8px; margin-top: 16px;
+  }
+  .urlbox input { font-size: 12px; font-family: ui-monospace, monospace; }
+  .urlbox button { padding: 10px 16px; font-size: 13px; }
+  .warn { color: var(--danger); font-size: 13px; min-height: 20px; margin-top: 10px; }
+  footer { color: var(--muted); font-size: 12.5px; margin-top: 40px; border-top: 1px solid var(--border); padding-top: 16px; }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .ok { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="/static/logo.png" alt="EN + TC Combo logo">
+    <div>
+      <h1>Easynews + TorrentClaw Combo</h1>
+      <div class="ver">Stremio addon <span id="ver"></span></div>
+    </div>
+  </header>
+
+  <p class="tagline">
+    Combines <strong>Easynews</strong> (Usenet) and <strong>TorrentClaw</strong>
+    (torrents + your own debrid) into one stream list — merged, deduplicated and
+    ranked best-first. You bring your own accounts; this addon stores nothing.
+  </p>
+
+  <div class="card">
+    <strong>What you need before installing</strong>
+    <ul class="steps">
+      <li>An <a href="https://www.easynews.com" target="_blank" rel="noopener">Easynews</a> account (usenet) — searched directly through the Easynews members API</li>
+      <li>A <a href="https://torrentclaw.com/api/stremio/configure" target="_blank" rel="noopener">TorrentClaw</a> account (free or PRO) with an addon install — connect RealDebrid / AllDebrid / TorBox / Premiumize there for instant cached playback</li>
+      <li>At least one of the two — blank fields are simply skipped</li>
+    </ul>
+  </div>
+
+  <h2>① Easynews <span class="opt">Usenet</span></h2>
+  <div class="card">
+    <label for="en_username">Easynews username</label>
+    <input id="en_username" autocomplete="off" placeholder="your Easynews username">
+    <label for="en_password">Easynews password</label>
+    <input id="en_password" type="password" autocomplete="off" placeholder="your Easynews password">
+    <p class="hint">
+      Your usenet provider login — the same one you use on easynews.com.
+      This addon searches Easynews directly through their own API and plays files
+      straight from Easynews. Not needed if you skip Easynews.
+    </p>
+  </div>
+
+  <h2>② TorrentClaw <span class="opt">Torrents</span></h2>
+  <div class="card">
+    <label for="tc_url">Your TorrentClaw addon URL</label>
+    <input id="tc_url" autocomplete="off" placeholder="https://addon.torrentclaw.com/api/stremio/...">
+    <p class="hint">Where to find it:</p>
+    <ol class="steps">
+      <li>Open the <a href="https://torrentclaw.com/api/stremio/configure" target="_blank" rel="noopener">TorrentClaw configuration page</a> and make sure you're logged in / linked</li>
+      <li>Pick your settings (language, quality, sources) — they carry into the URL</li>
+      <li><strong>Right-click</strong> the “Install Addon” button → <em>Copy link address</em></li>
+      <li>Paste it above. It starts with <code>https://addon.torrentclaw.com/</code></li>
+    </ol>
+    <p class="hint">Not needed if you skip TorrentClaw.</p>
+  </div>
+
+  <h2>③ Stream options <span class="opt">optional</span></h2>
+  <div class="card">
+    <label>Qualities to show</label>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" class="quality" value="2160p" checked> 2160p / 4K</label>
+      <label class="chk"><input type="checkbox" class="quality" value="1080p" checked> 1080p</label>
+      <label class="chk"><input type="checkbox" class="quality" value="720p" checked> 720p</label>
+      <label class="chk"><input type="checkbox" class="quality" value="sd" checked> 480p / SD</label>
+    </div>
+    <p class="hint">Only these quality tiers appear in your stream list.</p>
+
+    <label for="minSizeGb">Min file size (GB)</label>
+    <input id="minSizeGb" type="number" min="0" step="0.1" value="0">
+    <label for="maxSizeGb">Max file size (GB)</label>
+    <input id="maxSizeGb" type="number" min="0" step="0.1" value="0">
+    <p class="hint">0 = no limit. Handy on slower connections — e.g. max 15 keeps you out of 80&nbsp;GB remuxes.</p>
+
+    <label for="prefLang">Preferred audio language</label>
+    <select id="prefLang">
+      <option value="">Any — no preference</option>
+      <option value="english">English</option>
+      <option value="spanish">Spanish</option>
+      <option value="french">French</option>
+      <option value="german">German</option>
+      <option value="italian">Italian</option>
+      <option value="portuguese">Portuguese</option>
+      <option value="japanese">Japanese</option>
+      <option value="korean">Korean</option>
+      <option value="russian">Russian</option>
+      <option value="hindi">Hindi</option>
+      <option value="dutch">Dutch</option>
+      <option value="polish">Polish</option>
+    </select>
+    <p class="hint">Streams in your language float to the top of the list (multi-audio counts as a match).</p>
+
+    <label class="chk" for="strictMatch"><input id="strictMatch" type="checkbox" checked> Strict title matching</label>
+    <p class="hint">Drops results whose release name doesn't match the title — no wrong-episode or lookalike-show entries.</p>
+  </div>
+
+  <h2>④ Subtitles <span class="opt">optional</span></h2>
+  <div class="card">
+    <label for="subdlKey">SubDL API key</label>
+    <input id="subdlKey" type="password" autocomplete="off" placeholder="subdl_…">
+    <p class="hint">
+      Turns on automatic subtitles for every stream — real human subs, release-matched so
+      the timing lines up with your file. Get a free key in your
+      <a href="https://subdl.com/panel/api" target="_blank" rel="noopener">SubDL account panel</a>.
+      Blank = off (your other subtitle addons still work).
+    </p>
+
+    <label>Subtitle languages</label>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" class="sublang" value="english" checked> English</label>
+      <label class="chk"><input type="checkbox" class="sublang" value="spanish"> Spanish</label>
+      <label class="chk"><input type="checkbox" class="sublang" value="french"> French</label>
+      <label class="chk"><input type="checkbox" class="sublang" value="german"> German</label>
+      <label class="chk"><input type="checkbox" class="sublang" value="italian"> Italian</label>
+      <label class="chk"><input type="checkbox" class="sublang" value="portuguese"> Portuguese</label>
+      <label class="chk"><input type="checkbox" class="sublang" value="japanese"> Japanese</label>
+      <label class="chk"><input type="checkbox" class="sublang" value="korean"> Korean</label>
+      <label class="chk"><input type="checkbox" class="sublang" value="russian"> Russian</label>
+      <label class="chk"><input type="checkbox" class="sublang" value="hindi"> Hindi</label>
+    </div>
+
+    <p class="hint">
+      About “AI subtitles”: generating subs from audio would mean decoding every video —
+      not viable in a streaming addon. We attach human subs first; for a missing language,
+      SubDL can AI-translate on request. Faster, cheaper, better timing.
+    </p>
+  </div>
+
+  <h2>⑤ Install</h2>
+  <div class="card install">
+    <button id="install" disabled>ADD TO STREMIO</button>
+    <div class="warn" id="warn">Enter your Easynews login and/or your TorrentClaw addon URL above.</div>
+    <div class="urlbox">
+      <input id="transport" readonly placeholder="Your install URL appears here">
+      <button id="copy">Copy</button>
+    </div>
+    <p class="hint">
+      On desktop, the button opens Stremio directly. On phones, install with the
+      <span class="ok">Stremio app</span> using the copied URL (Addons → Add addon).
+      Stremio syncs addons across your devices — install once and your TV gets it too.
+    </p>
+  </div>
+
+  <details>
+    <summary>Advanced options</summary>
+    <div class="card">
+      <label for="sort">Sort order</label>
+      <select id="sort">
+        <option value="quality_then_size">Quality first, then size (recommended)</option>
+        <option value="size_first">Size first</option>
+      </select>
+      <label for="maxPerQuality">Max results per quality tier</label>
+      <input id="maxPerQuality" type="number" min="0" value="0">
+      <p class="hint">0 = show everything.</p>
+      <label for="preferOnDuplicate">When the same file exists in both sources</label>
+      <select id="preferOnDuplicate">
+        <option value="easynews">Prefer Easynews (recommended — no swarm)</option>
+        <option value="torrentclaw">Prefer TorrentClaw</option>
+      </select>
+    </div>
+  </details>
+
+  <footer>
+    <strong>Privacy:</strong> your credentials are embedded in your personal install URL — they travel
+    straight from your device to Easynews / TorrentClaw and are never stored on this server.
+    Nobody can see your install URL but you, so don't share it.
+    <br>Questions or a broken stream?
+    <a class="ok" href="mailto:easynewstorrentclaw@gmail.com?subject=Easynews%20%2B%20TorrentClaw%20Combo"><strong>Contact us</strong></a>
+  </footer>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id)
+  const fields = ['en_username', 'en_password', 'tc_url', 'minSizeGb', 'maxSizeGb', 'prefLang', 'strictMatch', 'subdlKey', 'sort', 'maxPerQuality', 'preferOnDuplicate']
+
+  // ---- instance mode: this page edits the server config directly ----------
+  // Detected by probing settings.json (the public instance has no such route)
+  // instead of guessing from the URL shape — works at /, /configure,
+  // /<token>/ and /<token>/configure alike. The SAVE handler must also survive
+  // later refresh() calls (they used to re-bind the button to the install link).
+  let instanceMode = false
+  function setupInstanceSave() {
+    instanceMode = true
+    const install = $('install')
+    install.textContent = 'SAVE SETTINGS'
+    install.onclick = () => {
+      install.disabled = true
+      fetch('settings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(buildConfig()) })
+        .then(r => r.json()).then(d => {
+          $('warn').textContent = d.ok ? '✓ Saved — restarting…' : '✕ ' + (d.error || 'save failed')
+          if (d.ok) setTimeout(() => location.reload(), 3500)
+          else install.disabled = false
+        }).catch(() => { install.disabled = false; $('warn').textContent = '✕ save failed' })
+    }
+    if ($('transport')) $('transport').parentElement.style.display = 'none'
+  }
+
+  fetch('settings.json')
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('not an instance page')))
+    .then(c => {
+      const put = (id, v) => { const el = $(id); if (el && v !== undefined && v !== null) el.value = v }
+      // canonical -> friendly (easynews may be a user:pass URL)
+      try {
+        if (c.easynews) {
+          const u = new URL(c.easynews)
+          if (u.username) { put('en_username', decodeURIComponent(u.username)); put('en_password', decodeURIComponent(u.password || '')) }
+        }
+      } catch (e) {}
+      put('en_username', c.en_username); put('en_password', c.en_password)
+      put('tc_url', c.tc_url || c.torrentclaw)
+      for (const k of ['minSizeGb', 'maxSizeGb', 'prefLang', 'sort', 'maxPerQuality', 'preferOnDuplicate']) put(k, c[k])
+      if (c.strictMatch !== undefined && $('strictMatch')) $('strictMatch').checked = !!c.strictMatch
+      put('subdlKey', c.subdlKey)
+      if (c.qualities) document.querySelectorAll('.quality').forEach(el => { el.checked = c.qualities.split(',').includes(el.value) })
+      if (c.subLangs) document.querySelectorAll('.sublang').forEach(el => { el.checked = c.subLangs.split(',').includes(el.value) })
+      refresh()
+      setupInstanceSave()
+    })
+    .catch(() => { /* public instance — install-URL flow below */ })
+
+  fetch('manifest.json').then(r => r.json()).then(m => {
+    document.getElementById('ver').textContent = 'v' + m.version
+  }).catch(() => {})
+
+  function buildConfig() {
+    const cfg = {}
+    for (const f of fields) {
+      const el = $(f)
+      if (el.type === 'checkbox') { cfg[f] = el.checked; continue }
+      let v = (el.value || '').trim()
+      if (!v) continue
+      if (['maxPerQuality', 'minSizeGb', 'maxSizeGb'].includes(f)) v = Number(v) || 0
+      cfg[f] = v
+    }
+    const qs = [...document.querySelectorAll('.quality:checked')].map(e => e.value)
+    cfg.qualities = qs.length === 4 ? '' : qs.join(',')
+    const sl = [...document.querySelectorAll('.sublang:checked')].map(e => e.value)
+    cfg.subLangs = sl.join(',')   // '' = subtitles off
+    return cfg
+  }
+
+  function refresh() {
+    const cfg = buildConfig()
+    const hasEasynews = cfg.en_url || (cfg.en_username && cfg.en_password)
+    const hasSource = hasEasynews || cfg.tc_url
+    $('install').disabled = !hasSource
+    $('warn').textContent = hasSource
+      ? ''
+      : 'Enter your Easynews login and/or your TorrentClaw addon URL above.'
+    const seg = encodeURIComponent(JSON.stringify(cfg))
+    const transport = location.origin + '/' + seg + '/manifest.json'
+    $('transport').value = hasSource ? transport : ''
+    if (!instanceMode) {
+      $('install').onclick = hasSource
+        ? () => { location.href = 'stremio://' + location.host + '/' + seg + '/manifest.json' }
+        : null
+    }
+  }
+
+  fields.forEach(f => {
+    $(f).addEventListener('input', refresh)
+    $(f).addEventListener('change', refresh)
+  })
+  document.querySelectorAll('.quality, .sublang').forEach(el => el.addEventListener('change', refresh))
+
+  $('copy').addEventListener('click', () => {
+    const t = $('transport')
+    if (!t.value) return
+    navigator.clipboard.writeText(t.value).then(() => {
+      $('copy').textContent = 'Copied ✓'
+      setTimeout(() => { $('copy').textContent = 'Copy' }, 1500)
+    })
+  })
+
+  refresh()
+</script>
+</body>
+</html>
