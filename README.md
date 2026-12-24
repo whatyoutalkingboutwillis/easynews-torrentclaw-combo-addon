@@ -40,20 +40,21 @@ ranked **best first**.
 ## Run
 
 ```bash
-cd ~/stremio-addons/easynews-torrentclaw-combo
 node addon.js            # serves http://127.0.0.1:7010
 ```
 
 ## Install in Stremio
 
-**Local** — open `http://127.0.0.1:7010/manifest.json` (loopback needs no token) or add it
-manually in Stremio → Addons → Add addon.
+**Hosted** — use the public instance at the bottom of this README (bring your own config).
 
-**From anywhere** — the addon is exposed through Cloudflare Tunnel at
-`https://stremio.day-one-gear.com` with a secret path (any request without the token
-404s, so your Easynews/TorrentClaw accounts aren't open to whoever finds the URL).
-The install URL is at the bottom of this README. The hostname routes through the
-existing always-on `cloudflared` tunnel (public hostname → `http://localhost:7010`).
+**Self-host** — run it locally or on any always-on box (your own Cloudflare Tunnel or
+Worker, a VPS, a homelab — your pick):
+
+- **Local** — open `http://127.0.0.1:7010/manifest.json` (loopback needs no token) or add
+  it manually in Stremio → Addons → Add addon.
+- **Exposed** — put it behind any HTTPS hostname (e.g. a Cloudflare Tunnel to
+  `http://localhost:7010`) and set a secret path with `pathToken` — requests without it
+  return 404, so your Easynews/TorrentClaw credentials aren't open to whoever finds the URL.
 
 ## Running as a service
 
@@ -112,14 +113,14 @@ finding their TorrentClaw addon URL and takes Easynews as plain username/passwor
 - `static/` — catalog logo (256×256) + background (1280×786)
 - `test.js` — unit tests for the merge/rank core (`node test.js`)
 
-## Two deployments, one codebase
+## Two deployment modes, one codebase
 
-| | personal | public |
+| | personal (self-host) | hosted public |
 |---|---|---|
-| unit | `stremio-combo.service` | `stremio-combo-public.service` |
+| unit (example) | `stremio-combo.service` | `stremio-combo-public.service` |
 | config | `config.json` (creds, `pathToken`) | `config.public.json` (`requireUserConfig`) |
-| port | 7010 | 7020 |
-| access | `https://stremio.day-one-gear.com/<pathToken>/` | `https://combo.day-one-gear.com/` (BYO config) |
+| port (example) | 7010 | 7020 |
+| access | your own hostname + `/<pathToken>/` | `https://combo.day-one-gear.com/` (BYO config) |
 
 The public instance stores no credentials: users add their own Easynews login and
 TorrentClaw addon URL in the config screen, and that config travels in the install URL.
@@ -136,8 +137,7 @@ other's streams. Run tests before every deploy: `node test.js`.
 ## Install URL
 
 ```
-https://combo.day-one-gear.com/manifest.json                     # hosted public instance — bring your own config
-https://stremio.day-one-gear.com/<your-pathToken>/manifest.json  # personal instance — the path token is your secret; never share it
+https://combo.day-one-gear.com/manifest.json   # hosted public instance — bring your own config
 ```
 
 ## License

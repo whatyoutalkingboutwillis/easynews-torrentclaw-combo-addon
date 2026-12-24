@@ -1,5 +1,5 @@
 {
-  "name": "easynews-torrentclaw-combo",
+  "name": "easynews-torrentclaw-combo-addon",
   "version": "1.2.10",
   "description": "Stremio addon — Usenet, torrents and debrid in one ranked stream list (Easynews × TorrentClaw)",
   "main": "index.js",
@@ -8,7 +8,7 @@
   },
   "keywords": [],
   "author": "Raidel Rodriguez",
-  "repository": "https://github.com/whatyoutalkingboutwillis/easynews-torrentclaw-combo",
+  "repository": "https://github.com/whatyoutalkingboutwillis/easynews-torrentclaw-combo-addon",
   "license": "SEE LICENSE IN LICENSE",
   "type": "commonjs",
   "dependencies": {
