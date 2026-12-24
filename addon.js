@@ -639,7 +639,7 @@ async function subsFor(cfg, type, videoId) {
 const PUBLIC_MODE = !!LOCAL.requireUserConfig
 
 const manifest = {
-  id: LOCAL.manifestId || 'com.raidel.easynews-torrentclaw',
+  id: LOCAL.manifestId || 'com.whatyoutalkingboutwillis.easynews-torrentclaw',
   version: LOCAL.version || '1.2.10',
   name: LOCAL.name || 'Easynews + TorrentClaw',
   description: LOCAL.description ||
