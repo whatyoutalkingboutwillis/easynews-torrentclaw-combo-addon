@@ -4,7 +4,7 @@
 
 ![Stremio addon](https://img.shields.io/badge/Stremio-addon-7B5BF5)
 ![version](https://img.shields.io/badge/version-1.2.10-blue)
-![license](https://img.shields.io/badge/license-MIT-green)
+![license](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)
 
 A Stremio **stream aggregator**. It searches **Easynews** (Usenet) directly via the
 members API and queries the configured **TorrentClaw** (torrents) addon in parallel on
@@ -139,3 +139,7 @@ other's streams. Run tests before every deploy: `node test.js`.
 https://combo.day-one-gear.com/manifest.json                     # hosted public instance — bring your own config
 https://stremio.day-one-gear.com/<your-pathToken>/manifest.json  # personal instance — the path token is your secret; never share it
 ```
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE) — free to read, learn from, and use for **noncommercial** purposes. **Commercial use is not permitted** without a separate license from the author.
